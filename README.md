@@ -148,13 +148,3 @@ The harness decides:
 Better model helps.
 
 But a good harness is what makes it useful in real work.
-
-## Re-render diagrams
-
-```sh
-cd diagrams
-for f in 00-layers 01-big-picture 02-agent-loop 03-context-window; do
-  excalidraw diagram $f.json --out $f.excalidraw
-  excalidraw render $f.excalidraw --out $f.svg
-done
-```
