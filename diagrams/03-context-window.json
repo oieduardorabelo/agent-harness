@@ -1,0 +1,25 @@
+{
+  "title": "What goes inside the context window",
+  "direction": "DOWN",
+  "groups": [{"id": "win", "label": "Context window (one request)"}],
+  "nodes": [
+    {"id": "sys", "label": "System prompt\n(rules, tone, env info)", "kind": "default", "group": "win"},
+    {"id": "tools", "label": "Tool definitions\n(name + JSON schema)", "kind": "service", "group": "win"},
+    {"id": "inst", "label": "CLAUDE.md + memory", "kind": "default", "group": "win"},
+    {"id": "hist", "label": "Chat history\n(user, assistant,\ntool calls, tool results)", "kind": "database", "group": "win"},
+    {"id": "new", "label": "New user message", "kind": "client", "group": "win"},
+    {"id": "full", "label": "Window almost full?", "kind": "decision"},
+    {"id": "compact", "label": "Compact: summarize\nold history", "kind": "warning"},
+    {"id": "llm", "label": "LLM", "kind": "external"}
+  ],
+  "edges": [
+    {"from": "sys", "to": "tools"},
+    {"from": "tools", "to": "inst"},
+    {"from": "inst", "to": "hist"},
+    {"from": "hist", "to": "new"},
+    {"from": "new", "to": "full"},
+    {"from": "full", "to": "llm", "label": "no", "kind": "success"},
+    {"from": "full", "to": "compact", "label": "yes", "kind": "warning"},
+    {"from": "compact", "to": "llm"}
+  ]
+}
