@@ -1,4 +1,4 @@
-# Agent harness: how an LLM becomes an agent
+# AI Agent Harness: How an LLM Becomes an AI Agent
 
 LLM alone does only one thing: text in, text out.
 

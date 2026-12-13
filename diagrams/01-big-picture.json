@@ -1,5 +1,5 @@
 {
-  "title": "Agent harness: the big picture",
+  "title": "AI Agent Harness: the big picture",
   "direction": "RIGHT",
   "groups": [
     {"id": "harness", "label": "Harness (Claude Code)"},
