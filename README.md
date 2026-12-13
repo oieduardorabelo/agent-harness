@@ -28,10 +28,12 @@ Think about a car:
 | **Inference** | Servers that run the model | Anthropic API, AWS Bedrock, OpenRouter | Fuel and garage |
 | **Model** | Predicts next token | Claude, GPT, Gemini | The engine |
 
-An engine alone doesn't go anywhere.\
+An engine alone doesn't go anywhere.
+
 A model alone doesn't edit your code.
 
-Same engine in a different car = different experience.\
+Same engine in a different car = different experience.
+
 Same model in a different harness = different agent.
 
 Most explanations stop at the model.
