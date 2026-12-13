@@ -1,0 +1,30 @@
+{
+  "title": "The layers: from model to product",
+  "direction": "DOWN",
+  "groups": [
+    {"id": "product", "label": "PRODUCT: the app you use  (the car)"},
+    {"id": "harness", "label": "HARNESS: loop, tools, context, permissions  (steering, wheels, brakes)"},
+    {"id": "inference", "label": "INFERENCE: servers that run the model  (fuel + garage)"},
+    {"id": "model", "label": "MODEL: predicts next token  (the engine)"}
+  ],
+  "nodes": [
+    {"id": "p1", "label": "Claude Code", "kind": "client", "group": "product"},
+    {"id": "p2", "label": "ChatGPT", "kind": "client", "group": "product"},
+    {"id": "p3", "label": "Cursor", "kind": "client", "group": "product"},
+    {"id": "h1", "label": "Agent loop", "kind": "service", "group": "harness"},
+    {"id": "h2", "label": "Tools + MCP", "kind": "service", "group": "harness"},
+    {"id": "h3", "label": "Context + memory", "kind": "service", "group": "harness"},
+    {"id": "h4", "label": "Permissions", "kind": "warning", "group": "harness"},
+    {"id": "i1", "label": "Anthropic API", "kind": "default", "group": "inference"},
+    {"id": "i2", "label": "AWS Bedrock", "kind": "default", "group": "inference"},
+    {"id": "i3", "label": "OpenRouter", "kind": "default", "group": "inference"},
+    {"id": "m1", "label": "Claude", "kind": "external", "group": "model"},
+    {"id": "m2", "label": "GPT", "kind": "external", "group": "model"},
+    {"id": "m3", "label": "Gemini", "kind": "external", "group": "model"}
+  ],
+  "edges": [
+    {"from": "p1", "to": "h1"},
+    {"from": "h1", "to": "i1"},
+    {"from": "i1", "to": "m1"}
+  ]
+}
