@@ -18,7 +18,7 @@ Main parts of the harness:
 
 | Part | What it does |
 | --- | --- |
-| Agent loop | The heart. Keep calling the LLM until it stops asking for tools. |
+| Agent loop | The heart. Keeps calling the LLM until it stops asking for tools. |
 | Context builder | Puts together everything the LLM sees: system prompt, `CLAUDE.md`, memory, chat history, tool list. |
 | Permissions + hooks | Checks each tool call before it runs. Can allow, deny, or ask you. Hooks are your own scripts that run before/after tools. |
 | Tool runner | Actually runs the tool: read file, edit file, run shell, call MCP server. |
@@ -87,7 +87,7 @@ Plus **MCP servers**: external programs that add more tools (Gmail, Drive, Jira,
 
 Same LLM, different harness = very different agent. The harness decides:
 
-- what the model **see** (context)
+- what the model **sees** (context)
 - what the model **can do** (tools)
 - what the model **is allowed** to do (permissions)
 - **when to stop** (loop rules)
