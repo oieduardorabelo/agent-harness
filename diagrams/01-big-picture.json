@@ -1,0 +1,32 @@
+{
+  "title": "Agent harness: the big picture",
+  "direction": "RIGHT",
+  "groups": [
+    {"id": "harness", "label": "Harness (Claude Code)"},
+    {"id": "world", "label": "Your machine"}
+  ],
+  "nodes": [
+    {"id": "user", "label": "You", "kind": "client"},
+    {"id": "loop", "label": "Agent loop", "kind": "service", "group": "harness"},
+    {"id": "ctx", "label": "Context builder\n(system prompt, CLAUDE.md,\nhistory, memory)", "kind": "default", "group": "harness"},
+    {"id": "perm", "label": "Permissions\n+ hooks", "kind": "warning", "group": "harness"},
+    {"id": "tools", "label": "Tool runner", "kind": "service", "group": "harness"},
+    {"id": "llm", "label": "LLM\n(Claude API)", "kind": "external"},
+    {"id": "fs", "label": "Files", "kind": "database", "group": "world"},
+    {"id": "shell", "label": "Shell / git", "kind": "default", "group": "world"},
+    {"id": "mcp", "label": "MCP servers\n(Gmail, Drive, ...)", "kind": "external", "group": "world"}
+  ],
+  "edges": [
+    {"from": "user", "to": "loop", "label": "prompt"},
+    {"from": "loop", "to": "ctx"},
+    {"from": "ctx", "to": "llm", "label": "messages + tool list"},
+    {"from": "llm", "to": "loop", "label": "text or tool call", "kind": "info"},
+    {"from": "loop", "to": "perm", "label": "tool call"},
+    {"from": "perm", "to": "tools", "label": "allowed", "kind": "success"},
+    {"from": "perm", "to": "user", "label": "ask?", "kind": "warning"},
+    {"from": "tools", "to": "fs"},
+    {"from": "tools", "to": "shell"},
+    {"from": "tools", "to": "mcp"},
+    {"from": "tools", "to": "loop", "label": "tool result", "kind": "info"}
+  ]
+}

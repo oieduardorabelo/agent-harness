@@ -1,0 +1,27 @@
+{
+  "title": "The agent loop",
+  "direction": "DOWN",
+  "nodes": [
+    {"id": "start", "label": "User sends prompt", "kind": "terminal"},
+    {"id": "build", "label": "Build context\n(system + history + tools)", "kind": "default"},
+    {"id": "call", "label": "Call LLM", "kind": "service"},
+    {"id": "dec", "label": "Tool call\nin reply?", "kind": "decision"},
+    {"id": "perm", "label": "Allowed?", "kind": "decision"},
+    {"id": "run", "label": "Run tool", "kind": "service"},
+    {"id": "deny", "label": "Return 'denied'\nas result", "kind": "warning"},
+    {"id": "append", "label": "Append result\nto history", "kind": "default"},
+    {"id": "done", "label": "Show answer,\nwait for user", "kind": "terminal"}
+  ],
+  "edges": [
+    {"from": "start", "to": "build"},
+    {"from": "build", "to": "call"},
+    {"from": "call", "to": "dec"},
+    {"from": "dec", "to": "done", "label": "no", "kind": "success"},
+    {"from": "dec", "to": "perm", "label": "yes"},
+    {"from": "perm", "to": "run", "label": "yes", "kind": "success"},
+    {"from": "perm", "to": "deny", "label": "no", "kind": "failure"},
+    {"from": "run", "to": "append"},
+    {"from": "deny", "to": "append"},
+    {"from": "append", "to": "call", "label": "loop again", "kind": "info"}
+  ]
+}
