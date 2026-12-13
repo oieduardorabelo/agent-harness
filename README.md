@@ -8,7 +8,22 @@ Simple way to think:
 - **LLM** = the brain. It decides what to do.
 - **Harness** = the body. It does the thing, and tells the brain what happened.
 
-Diagrams made with [Excalidraw CLI](https://www.npmjs.com/package/@excalidraw/cli). Sources in [`diagrams/`](diagrams/).
+## 0. The layers (car analogy)
+
+![Layers](diagrams/00-layers.svg)
+
+When people say "AI", they can mean 4 different layers. Think about a car:
+
+| Layer | What it is | Examples | In a car |
+| --- | --- | --- | --- |
+| **Product** | The app you use | Claude Code, ChatGPT, Cursor | The car you drive |
+| **Harness** | Loop, tools, context, permissions | Claude Code's agent loop, Agent SDK | Steering, wheels, brakes |
+| **Inference** | Servers that run the model | Anthropic API, AWS Bedrock, OpenRouter | Fuel and garage |
+| **Model** | Predicts next token | Claude, GPT, Gemini | The engine |
+
+- An engine alone doesn't go anywhere. A model alone doesn't edit your code.
+- Same engine in a different car = different experience. Same model in a different harness = different agent.
+- Most explanations stop at the model. This doc is about the **harness** layer, the part that turns power into movement.
 
 ## 1. The big picture
 
@@ -98,7 +113,7 @@ Better model helps. But a good harness is what makes it useful in real work.
 
 ```sh
 cd diagrams
-for f in 01-big-picture 02-agent-loop 03-context-window; do
+for f in 00-layers 01-big-picture 02-agent-loop 03-context-window; do
   excalidraw diagram $f.json --out $f.excalidraw
   excalidraw render $f.excalidraw --out $f.svg
 done
